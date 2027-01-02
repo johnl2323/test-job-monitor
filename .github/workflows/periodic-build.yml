@@ -24,7 +24,7 @@ jobs:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
-    # Steps represent a sequence of tasks that will run in the job
+    # Steps represent the tasks that run in the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
@@ -40,3 +40,11 @@ jobs:
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
+
+      - name: Randomly fail for monitoring
+        run: |
+          if (( RANDOM % 2 == 0 )); then
+            echo "Randomly selected this run to fail."
+            exit 1
+          fi
+          echo "Randomly selected this run to succeed."
